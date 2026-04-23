@@ -1,0 +1,46 @@
+.shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: clip;
+  background:
+    radial-gradient(circle at top, rgba(49, 190, 114, 0.24), transparent 24%),
+    radial-gradient(circle at 85% 12%, rgba(80, 118, 255, 0.14), transparent 20%),
+    radial-gradient(circle at 12% 22%, rgba(255, 213, 137, 0.08), transparent 18%),
+    var(--bg);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(71, 122, 103, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(71, 122, 103, 0.09) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent 88%);
+  opacity: 0.65;
+}
+
+.main {
+  position: relative;
+  z-index: 1;
+  animation: pageEnter 260ms ease;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main {
+    animation: none;
+  }
+}

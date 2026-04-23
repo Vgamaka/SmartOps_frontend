@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createHashRouter } from "react-router-dom";
 import { SiteLayout } from "../components/layout/SiteLayout";
 import { HomePage } from "../pages/HomePage";
 import { AboutPage } from "../pages/AboutPage";
@@ -28,7 +28,7 @@ export const routes = [
   },
 ];
 
-export const router = createBrowserRouter(routes, {
+export const router = createHashRouter(routes, {
   future: {
     v7_startTransition: true,
   },

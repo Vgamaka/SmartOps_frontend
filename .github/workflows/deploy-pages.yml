@@ -33,6 +33,8 @@ jobs:
         run: npm ci
 
       - name: Build site
+        env:
+          VITE_CONTACT_FORM_ENDPOINT: ${{ vars.VITE_CONTACT_FORM_ENDPOINT }}
         run: npm run build:pages
 
       - name: Configure GitHub Pages

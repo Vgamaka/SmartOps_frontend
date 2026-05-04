@@ -45,7 +45,8 @@
 .referenceItem p,
 .contactNote,
 .fieldError,
-.successCard p {
+.successCard p,
+.errorCard p {
   margin: 0;
   color: var(--text-dim);
   line-height: 1.75;
@@ -87,7 +88,8 @@
 .contactCard,
 .formShell,
 .visualFlow,
-.successCard {
+.successCard,
+.errorCard {
   padding: 1.2rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -451,6 +453,12 @@
   box-shadow: 0 16px 32px rgba(30, 155, 87, 0.24);
 }
 
+.submitButton:disabled {
+  opacity: 0.72;
+  cursor: progress;
+  transform: none;
+}
+
 .successCard {
   background:
     radial-gradient(circle at top right, rgba(75, 204, 134, 0.14), transparent 30%),
@@ -458,6 +466,17 @@
 }
 
 .successCard h2 {
+  margin: 0 0 0.5rem;
+}
+
+.errorCard {
+  border-color: color-mix(in srgb, #c75f37 34%, var(--border));
+  background:
+    radial-gradient(circle at top right, rgba(199, 95, 55, 0.12), transparent 30%),
+    color-mix(in srgb, var(--surface-elevated) 90%, transparent);
+}
+
+.errorCard h2 {
   margin: 0 0 0.5rem;
 }
 
@@ -494,7 +513,8 @@
   .contactCard,
   .formShell,
   .visualFlow,
-  .successCard {
+  .successCard,
+  .errorCard {
     padding: 1rem;
   }
 

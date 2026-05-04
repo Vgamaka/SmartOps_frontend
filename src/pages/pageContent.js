@@ -89,13 +89,13 @@ export const milestoneItems = [
   { title: "Proposal reports (final-for marking)", date: "15 Aug", status: "Completed", body: "Final proposal package refined and submitted for academic evaluation." },
   { title: "Progress Presentation I", date: "8-12 Sep", status: "Completed", body: "First progress checkpoint presenting implementation direction and early research outcomes." },
   { title: "Check List I", date: "19 Sep", status: "Completed", body: "Supporting academic checklist submission aligned with the first progress review." },
-  { title: "Research paper", date: "15-19 Dec", status: "In Progress", body: "Conference paper preparation and refinement for external academic submission." },
-  { title: "Final reports", date: "March", status: "In Progress", body: "Compilation of the final report set, integrating technical results and evaluation evidence." },
+  { title: "Research paper", date: "15-19 Dec", status: "Completed", body: "Conference paper preparation and refinement for external academic submission." },
+  { title: "Final reports", date: "March", status: "Completed", body: "Compilation of the final report set, integrating technical results and evaluation evidence." },
   { title: "Progress Presentation II", date: "April", status: "Completed", body: "Second progress review focused on completed implementation and validation maturity." },
-  { title: "Check List II", date: "April", status: "Upcoming", body: "Follow-up checklist submission to support the second review milestone." },
+  { title: "Check List II", date: "April", status: "Completed", body: "Follow-up checklist submission to support the second review milestone." },
   { title: "Submission of RP - Acceptance notification", date: "May", status: "Upcoming", body: "Research paper decision milestone tied to conference review and acceptance feedback." },
   { title: "Final presentation & VIVA", date: "June", status: "Upcoming", body: "Final defense of the research project, implementation, and evaluation findings." },
-  { title: "Project website", date: "June", status: "In Progress", body: "Public-facing SmartOps research portfolio documenting the full project lifecycle." },
+  { title: "Project website", date: "June", status: "Completed", body: "Public-facing SmartOps research portfolio documenting the full project lifecycle." },
   { title: "Research logbook", date: "June", status: "In Progress", body: "Ongoing record of meetings, experiments, decisions, and research progress evidence." },
 ];
 
@@ -121,6 +121,14 @@ export const documentGroups = [
     intro: "Publication-facing artifacts prepared for conference review and research dissemination.",
     items: [
       { title: "Research Paper", status: "Available", href: "https://drive.google.com/file/d/1mb25HVSx4_4j-L2hKldxsPpJrmMWd4tC/view?usp=sharing", body: "Current SmartOps paper submitted for conference consideration." },
+    ],
+  },
+  {
+    title: "Project Evidence",
+    intro: "Deployment, demonstration, and supporting evidence prepared for project evaluation.",
+    items: [
+      { title: "Demo Video", status: "Available", href: "https://drive.google.com/file/d/1RhbEjPXBFkjwnv4GYP1X4yZclDhz8Fcc/view?usp=sharing", body: "UI/UX demo video showing the deployed SmartOps website and key project workflows." },
+      { title: "Deployment Report", status: "Available", href: "https://drive.google.com/file/d/12EYCZ7nvsN5LcKlJI4LcLY138KxXqRTx/view?usp=sharing", body: "Deployment report documenting the GitHub Pages website deployment and supporting project delivery evidence." },
     ],
   },
 ];

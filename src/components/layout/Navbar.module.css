@@ -10,7 +10,7 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 1rem;
-  max-width: 1200px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0.85rem 1rem;
   border: 1px solid color-mix(in srgb, var(--border-strong) 92%, transparent);

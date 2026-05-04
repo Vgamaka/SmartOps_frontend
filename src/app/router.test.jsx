@@ -137,6 +137,14 @@ test("renders documents and publication links", () => {
           "https://drive.google.com/file/d/1mb25HVSx4_4j-L2hKldxsPpJrmMWd4tC/view?usp=sharing",
       ),
   ).toBe(true);
+  expect(screen.getByRole("link", { name: /demo video/i })).toHaveAttribute(
+    "href",
+    "https://drive.google.com/file/d/1RhbEjPXBFkjwnv4GYP1X4yZclDhz8Fcc/view?usp=sharing",
+  );
+  expect(screen.getByRole("link", { name: /deployment report/i })).toHaveAttribute(
+    "href",
+    "https://drive.google.com/file/d/12EYCZ7nvsN5LcKlJI4LcLY138KxXqRTx/view?usp=sharing",
+  );
 });
 
 test("renders publication status and conference details", () => {
@@ -180,7 +188,10 @@ test("renders profile images on the about page when image assets exist", () => {
   expect(screen.getByRole("img", { name: /ms. thilini jayalath/i })).toBeInTheDocument();
 });
 
-test("submits the contact form into a success state", () => {
+test("shows a configuration error when the contact endpoint is missing", () => {
+  const previousEndpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT;
+  import.meta.env.VITE_CONTACT_FORM_ENDPOINT = "";
+
   renderRoute(["/contact"]);
 
   fireEvent.change(screen.getByLabelText(/name/i), { target: { value: "Test User" } });
@@ -194,5 +205,62 @@ test("submits the contact form into a success state", () => {
 
   fireEvent.click(screen.getByRole("button", { name: /send message/i }));
 
-  expect(screen.getByText(/message captured successfully/i)).toBeInTheDocument();
+  expect(screen.getByText(/contact form is not configured yet\. please set vite_contact_form_endpoint\./i)).toBeInTheDocument();
+
+  import.meta.env.VITE_CONTACT_FORM_ENDPOINT = previousEndpoint;
+});
+
+test("submits the contact form through the configured endpoint", async () => {
+  const previousEndpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT;
+  const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+
+  import.meta.env.VITE_CONTACT_FORM_ENDPOINT = "https://formspree.io/f/test-form";
+  vi.stubGlobal("fetch", fetchMock);
+
+  renderRoute(["/contact"]);
+
+  fireEvent.change(screen.getByLabelText(/name/i), { target: { value: "Test User" } });
+  fireEvent.change(screen.getByLabelText(/^email$/i), {
+    target: { value: "test@example.com" },
+  });
+  fireEvent.change(screen.getByLabelText(/subject/i), { target: { value: "Research inquiry" } });
+  fireEvent.change(screen.getByLabelText(/message/i), {
+    target: { value: "Interested in the SmartOps resilience framework." },
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: /send message/i }));
+
+  expect(await screen.findByText(/message sent successfully/i)).toBeInTheDocument();
+  expect(fetchMock).toHaveBeenCalledWith("https://formspree.io/f/test-form", {
+    method: "POST",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      name: "Test User",
+      email: "test@example.com",
+      subject: "Research inquiry",
+      message: "Interested in the SmartOps resilience framework.",
+      _replyto: "test@example.com",
+      _subject: "SmartOps Website Contact: Research inquiry",
+    }),
+  });
+
+  vi.unstubAllGlobals();
+  import.meta.env.VITE_CONTACT_FORM_ENDPOINT = previousEndpoint;
+});
+
+test("renders completed milestone states for finished deliverables", () => {
+  renderRoute(["/milestones"]);
+
+  const researchPaperCard = screen.getByRole("heading", { name: /^research paper$/i }).closest("article");
+  const finalReportsCard = screen.getByRole("heading", { name: /^final reports$/i }).closest("article");
+  const checklistTwoCard = screen.getByRole("heading", { name: /^check list ii$/i }).closest("article");
+  const projectWebsiteCard = screen.getByRole("heading", { name: /^project website$/i }).closest("article");
+
+  expect(within(researchPaperCard).getByText(/^completed$/i)).toBeInTheDocument();
+  expect(within(finalReportsCard).getByText(/^completed$/i)).toBeInTheDocument();
+  expect(within(checklistTwoCard).getByText(/^completed$/i)).toBeInTheDocument();
+  expect(within(projectWebsiteCard).getByText(/^completed$/i)).toBeInTheDocument();
 });

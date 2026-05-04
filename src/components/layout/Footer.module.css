@@ -6,9 +6,10 @@
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 0.85fr));
-  gap: 1.5rem;
-  max-width: 1200px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(10rem, 0.75fr) minmax(10rem, 0.75fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: start;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 1.75rem;
   border: 1px solid var(--border);
@@ -24,6 +25,7 @@
 .navBlock {
   display: grid;
   gap: 0.65rem;
+  align-content: start;
 }
 
 .kicker,

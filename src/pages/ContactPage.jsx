@@ -26,27 +26,75 @@ function validate(values) {
 export function ContactPage() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   function handleChange(event) {
     const { name, value } = event.target;
     setValues((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined }));
+    setSubmitError("");
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
     const nextErrors = validate(values);
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setSubmitted(false);
+      setSubmitError("");
       return;
     }
 
-    setSubmitted(true);
     setErrors({});
-    setValues(initialValues);
+    setSubmitError("");
+
+    const endpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT;
+
+    if (!endpoint) {
+      setSubmitted(false);
+      setSubmitError("Contact form is not configured yet. Please set VITE_CONTACT_FORM_ENDPOINT.");
+      return;
+    }
+
+    setSubmitted(false);
+    setSubmitting(true);
+
+    try {
+      const trimmedValues = {
+        name: values.name.trim(),
+        email: values.email.trim(),
+        subject: values.subject.trim(),
+        message: values.message.trim(),
+      };
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...trimmedValues,
+          _replyto: trimmedValues.email,
+          _subject: `SmartOps Website Contact: ${trimmedValues.subject}`,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Request failed");
+      }
+
+      setSubmitted(true);
+      setValues(initialValues);
+    } catch {
+      setSubmitted(false);
+      setSubmitError("Sorry, the message could not be sent. Please try again or email vgamaka@gmail.com directly.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -85,12 +133,19 @@ export function ContactPage() {
         <SectionPanel
           eyebrow="Contact Form"
           title="Send a project message"
-          intro="The form validates required inputs and records a successful submission state once your message is entered correctly."
+          intro="Use this form to send messages to the SmartOps project contact channel for research enquiries, collaboration, and review follow-up."
         >
           {submitted ? (
             <div className={styles.successCard}>
-              <h2>Message captured successfully</h2>
-              <p>Thank you for your interest in SmartOps. Your message has been recorded successfully.</p>
+              <h2>Message sent successfully</h2>
+              <p>Thank you for your interest in SmartOps. Your message has been sent to the project contact channel.</p>
+            </div>
+          ) : null}
+
+          {submitError ? (
+            <div className={styles.errorCard} role="alert">
+              <h2>Unable to send message</h2>
+              <p>{submitError}</p>
             </div>
           ) : null}
 
@@ -151,8 +206,8 @@ export function ContactPage() {
             </div>
 
             <div className={styles.formActions}>
-              <button type="submit" className={styles.submitButton}>
-                Send Message
+              <button type="submit" className={styles.submitButton} disabled={submitting}>
+                {submitting ? "Sending..." : "Send Message"}
               </button>
             </div>
           </form>
